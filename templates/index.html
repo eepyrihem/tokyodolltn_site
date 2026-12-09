@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokyoDollTN — J-Fashion Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✿</span> tokyo<span>doll</span><small>TN</small></a>
+    <nav><a href="#styles">Les styles</a><a href="#boutique">Boutique</a><a href="#apropos">À propos</a></nav>
+    <a class="nav-cta" href="#boutique">Découvrir la collection <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> L'univers de la J-Fashion en Tunisie</div>
+        <h1>Exprime ton style.<br><em>À ta façon.</em></h1>
+        <p>Découvre les univers de la mode japonaise, trouve les pièces qui te ressemblent et laisse DollGuide
+          t'accompagner.</p>
+        <div class="hero-actions"><a class="button primary" href="#boutique">Explorer la boutique <span>→</span></a><a
+            class="text-link" href="#styles">Découvrir les styles</a></div>
+        <div class="hero-note"><span>♡</span> Une mode libre, créative et personnelle.</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card card-back"><span>J-FASHION</span><b>Find your<br>own aesthetic.</b><small>TOKYO •
+            TUNISIA</small></div>
+        <div class="art-card card-front">
+          <div class="art-spark">✧</div>
+          <div class="doll-illustration">
+            <div class="hair"></div>
+            <div class="face"><i></i><i></i><b></b></div>
+            <div class="neck"></div>
+            <div class="dress"></div>
+            <div class="bow">✿</div>
+          </div><span class="art-caption">YOUR STYLE, YOUR STORY</span>
+        </div>
+        <div class="floating flower">✿</div>
+        <div class="floating star">✧</div>
+        <div class="floating label">かわいい<br><small>kawaii</small></div>
+      </div>
+    </section>
+    <section class="style-strip" id="styles">
+      <div><span class="mini-label">EXPLORE YOUR AESTHETIC</span>
+        <h2>Un univers, mille styles.</h2>
+        <p>La J-Fashion ne se limite pas à une seule esthétique.</p>
+      </div>
+      <div class="style-chips">
+        <button data-style="Lolita">Lolita</button><button data-style="Jirai Kei">Jirai Kei</button><button
+          data-style="Gyaru">Gyaru</button><button data-style="Mori Kei">Mori Kei</button><button
+          data-style="Decora">Decora</button><button data-style="Visual Kei">Visual Kei</button><button
+          data-style="Fairy Kei">Fairy Kei</button><button data-style="Harajuku">Harajuku</button>
+      </div>
+    </section>
+    <section class="shop-section" id="boutique">
+      <div class="section-heading">
+        <div><span class="mini-label">LA SÉLECTION TOKYODOLLTN</span>
+          <h2>La boutique <em>J-Fashion</em></h2>
+          <p>Des pièces pour explorer ton esthétique préférée.</p>
+        </div>
+        <div class="catalog-count">20 <span>articles</span></div>
+      </div>
+      <div class="filters">
+        <div class="search-wrap">⌕ <input id="search" placeholder="Rechercher un article ou un style…"></div><select
+          id="filter">
+          <option value="">Tous les styles</option>{% for style in products|map(attribute='style')|unique %}<option>{{
+            style }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="product-grid" id="product-grid">
+        {% set product_images = [
+          "https://statics.devilinspired.com/image/cache/2025/1219/0/5f5ab2b1-d9f0-42fd-f583-4578858f7509-750x1000.jpg",
+          "https://media-photos.depop.com/b1/13809625/2413690065_4cd6c8f18cd24d3093f6334097b5c643/P0.jpg",
+          "https://liliaandlace.com/cdn/shop/files/gyaru-127.jpg?v=1759374305&width=1445",
+          "https://media.bunjang.co.kr/product/355170692_1_1757410196_w840.jpg",
+          "https://i.pinimg.com/736x/e2/c1/f8/e2c1f8037f17ee5c1c8eda406355f46d.jpg",
+          "https://baseec-img-mng.akamaized.net/images/item/origin/549fdc874a721e5760c4c14a1f2116b5.jpg?im=Resize%2Cwidth%3D640%2Ctype%3Dnormal&imformat=generic&q=90",
+          "https://glitzywonderland.com/image/cache/catalog/2024/Flowers%20and%20Pearl%20Box/FPB01/O1CN01UnV9R92CO6pRRZUrX_%21%212812918463-1000x1000.jpg",
+          "https://ohreally.cl/wp-content/uploads/2021/02/A114-3-600x600.jpg",
+          "https://manus-machina.com/cdn/shop/products/2_e8118016-694b-4d82-a726-27ad99a4638c_800x.jpg?v=1580363094",
+          "https://shop-honey.com/cdn/shop/files/SE0007_600x.jpg?v=1734655435",
+          "https://www.japonalternativo.com/wp-content/uploads/2022/11/wa-lolita-qi-lolita-chinas-japonesas.jpg",
+          "https://grumpybunny.com/cdn/shop/files/73B847FC-34ED-4AA7-80C6-CD9198DE66A0_1200x1200.jpg?v=1729736647",
+          "https://i.pinimg.com/736x/e5/93/44/e593449f85eeee42686292ae5013c976.jpg",
+          "https://c.imgz.jp/850/73829850/73829850b_b_07_500.jpg",
+          "https://acdcrag.com/cdn/shop/files/jr-492-123_3_800x.jpg?v=1689649184",
+          "https://prde.jp/cdn/shop/files/sf131456-02_1400x.jpg?v=1776057145",
+          "https://42lolita.com/cdn/shop/files/O1CN01un5vNM1cK9K93YFqL__1637413581.webp?v=1754556097&width=1290",
+          "https://item-shopping.c.yimg.jp/i/n/fusion-f_hfayb0c3czrcg5k_1_d_20240111031836",
+          "https://honeywardrobe.com/cdn/shop/files/O1CN01HmXfAH1qIE7mIJFBg__184405472.webp?v=1695892213&width=1080",
+          "https://cdn.shop-list.com/res/up/shoplist/shp/__thum370__/axesfemme/ZA161X52P/27.jpg"
+        ] %}
+        {% for p in products %}
+        <article class="product-card" data-name="{{ p.name|lower }}" data-style="{{ p.style }}">
+          <div class="product-visual">
+            <img
+              src="{{ product_images[loop.index0] }}"
+              alt="{{ p.name }} — {{ p.style }}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop&q=85';">
+            <span class="product-tag">{{ p.tag }}</span>
+            <button class="heart" aria-label="Ajouter aux favoris">♡</button>
+            <span class="visual-word">{{ p.style }}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-style">{{ p.style }}</div>
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.desc }}</p>
+            <div class="product-bottom"><strong>{{ p.price }} DT</strong><button class="details"
+                data-product="{{ p.id }}">Voir l'article <span>↗</span></button></div>
+            <div class="stock">● {{ p.stock }} en stock · Tailles : {{ p.size }}</div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="empty-state" id="empty" hidden>Aucun article ne correspond à ta recherche.</p>
+    </section>
+    <section class="guide-section" id="apropos">
+      <div class="guide-decoration">✧</div>
+      <div><span class="mini-label">TON GUIDE J-FASHION</span>
+        <h2>Tu ne sais pas par où commencer ?</h2>
+        <p>Demande à DollGuide ! Il t'explique les styles japonais, t'aide à trouver ton univers et te guide dans la
+          boutique.</p><button class="button light" id="open-chat">Parler à DollGuide <span>↗</span></button>
+      </div>
+      <div class="guide-bubble"><span>“</span>
+        <p>Chaque style a son histoire. Trouvons celui qui te correspond !</p><small>— DollGuide, ton conseiller
+          J-Fashion</small>
+      </div>
+    </section>
+    <footer><a class="brand" href="#"><span class="brand-mark">✿</span> tokyo<span>doll</span><small>TN</small></a>
+      <p>La J-Fashion, à portée de clic en Tunisie.</p><span>© 2026 TokyoDollTN · Maquette de démonstration</span>
+    </footer>
+  </main>
+  <div class="chat-launcher" id="chat-launcher"><span>✧</span>
+    <div><b>Besoin d'un conseil ?</b><small>Discute avec DollGuide</small></div><span class="launcher-arrow">↗</span>
+  </div>
+  <aside class="chat-panel" id="chat-panel" aria-label="Chat DollGuide">
+    <div class="chat-header">
+      <div class="bot-avatar">✿</div>
+      <div><b>DollGuide</b><small><i></i> Conseiller J-Fashion</small></div><button id="close-chat"
+        aria-label="Fermer">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="message bot">Konnichiwa ! 🎀 Je suis DollGuide. Tu peux me poser toutes tes questions sur la mode
+        japonaise : Lolita, Jirai Kei, Gyaru, Mori Kei et bien plus encore !<small>Maintenant</small></div>
+      <div class="quick-prompts"><button>Qu'est-ce que le Jirai Kei ?</button><button>Explique-moi le style
+          Gyaru</button><button>Aide-moi à choisir mon style</button></div>
+    </div>
+    <form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Écris ton message…"
+        autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+    <div class="chat-footnote">DollGuide · TokyoDollTN</div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
