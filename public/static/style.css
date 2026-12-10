@@ -1098,6 +1098,140 @@ footer>span {
     border: 0
 }
 
+/* Style quiz */
+.message.quiz-card {
+    max-width: 96%
+}
+
+.quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 8px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #a08b9e
+}
+
+.quiz-progress span {
+    white-space: nowrap
+}
+
+.quiz-progress-bar {
+    flex: 1;
+    height: 4px;
+    background: #f4e7ee;
+    border-radius: 99px;
+    overflow: hidden
+}
+
+.quiz-progress-bar i {
+    display: block;
+    height: 100%;
+    background: #d6a3bd;
+    border-radius: inherit;
+    transition: width .3s ease
+}
+
+.message-body .quiz-question {
+    font: 600 12.5px var(--serif);
+    line-height: 1.4;
+    color: #3d2f45;
+    margin: 0 0 9px
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.quiz-options button,
+.quiz-actions button {
+    border: 1px solid #ead9e3;
+    background: white;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: 10.5px var(--sans);
+    color: #6d4f66;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease
+}
+
+.quiz-options button:hover:not(:disabled),
+.quiz-actions button:hover {
+    border-color: #d9a7bf;
+    background: #fff6fa;
+    transform: translateY(-1px)
+}
+
+.quiz-options button:disabled {
+    opacity: .55;
+    cursor: default;
+    transform: none
+}
+
+.quiz-options button.selected {
+    border-color: #b97a9b;
+    background: #fbeaf2;
+    color: #4b3a4d
+}
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px
+}
+
+.quiz-actions button {
+    text-align: center
+}
+
+.quiz-actions button.primary {
+    background: #302538;
+    border-color: #302538;
+    color: white
+}
+
+.quiz-actions button.ghost {
+    border-color: transparent;
+    background: transparent;
+    color: #916783;
+    text-decoration: underline;
+    padding-left: 4px;
+    padding-right: 4px
+}
+
+.quiz-actions button.ghost:hover {
+    background: transparent;
+    transform: none
+}
+
+.message-body .quiz-alternative {
+    margin: 8px 0;
+    padding: 8px 9px;
+    background: #fdf4f8;
+    border-radius: 8px;
+    font-size: 10px;
+    color: #7a657c
+}
+
+.message-body .quiz-answers {
+    margin: 8px 0 0;
+    font-size: 9px;
+    line-height: 1.5;
+    color: #a08b9e
+}
+
+.quiz-options button:focus-visible,
+.quiz-actions button:focus-visible {
+    outline: 2px solid #b97a9b;
+    outline-offset: 2px
+}
+
 .quick-prompts {
     display: flex;
     flex-wrap: wrap;
