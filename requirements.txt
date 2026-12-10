@@ -1,6 +1,4 @@
 Flask
 openai
 python-dotenv
-chromadb
-fastembed
 Flask-Cors

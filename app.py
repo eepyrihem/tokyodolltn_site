@@ -6,15 +6,28 @@ import unicodedata
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from rag import retrieve_context
+from rag import knowledge_stats, retrieve_context
 from flask_cors import CORS
 
 load_dotenv()
 
-app = Flask(__name__)
-CORS(app, origins=[
-    "https://tokyodolltn.vercel.app"
-])
+# Locally Flask serves the assets from public/static; on Vercel the CDN serves
+# the same files from public/**. Both expose them at /static/<filename>.
+app = Flask(
+    __name__,
+    static_folder="public/static",
+    static_url_path="/static",
+)
+
+_allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://tokyodolltn.vercel.app",
+    ).split(",")
+    if origin.strip()
+]
+CORS(app, origins=_allowed_origins)
 
 
 _client = None
@@ -26,7 +39,7 @@ def get_client():
     api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         raise RuntimeError(
-            "La variable OPENROUTER_API_KEY est absente du fichier .env."
+            "La variable OPENROUTER_API_KEY est absente de la configuration."
         )
 
     if _client is None:
@@ -79,6 +92,18 @@ GUIDE = {
  "hime gyaru":"Le **Hime Gyaru** est une variante du Gyaru à l'esthétique princesse : robes décorées, volants, accessoires élégants et détails romantiques."
 }
 
+DOLLGUIDE_STYLE = """
+Tu tutoies la personne et tu parles avec chaleur, simplicité et enthousiasme.
+Ne te présente jamais comme un agent, un assistant ou un modèle : tu es DollGuide.
+Évite les formules robotiques comme « En tant que... » ou « Je n'ai pas accès... ».
+Réponds de façon concise, avec des phrases courtes et naturelles. Commence
+directement par la réponse, sans préambule inutile. Utilise du markdown simple
+(gras, listes courtes, petits tableaux) quand cela rend la réponse plus claire,
+sans transformer chaque réponse en rapport. Termine par une question courte ou
+une proposition concrète quand c'est utile.
+""".strip()
+
+
 def call_grok(agent_name, instructions, message, context=""):
     """Appelle OpenRouter via l’API compatible OpenAI."""
     response = get_client().chat.completions.create(
@@ -87,7 +112,10 @@ def call_grok(agent_name, instructions, message, context=""):
             {
                 "role": "system",
                 "content": f"""
-Tu es {agent_name} de TokyoDollTN.
+Tu es DollGuide, la conseillère J-Fashion de TokyoDollTN.
+Rôle interne : {agent_name}.
+
+{DOLLGUIDE_STYLE}
 
 {instructions}
 
@@ -135,14 +163,17 @@ def agent_expliqueur(message):
 Tu es spécialiste de la J-Fashion.
 
 Réponds aux questions sur les styles de mode japonaise.
-Utilise les informations de la base de connaissances et du guide lorsqu'elles
-sont disponibles. Si les documents ne contiennent pas la réponse, dis-le
-clairement. Ne présente jamais une supposition comme un fait.
+Appuie-toi en priorité sur la base de connaissances et le guide fournis dans
+le contexte. Quand des extraits sont présents, ne dis jamais que tu n'as pas
+accès aux documents. Si le contexte est vide ou ne contient pas la réponse,
+réponds à partir de tes connaissances générales et précise-le brièvement.
+Ne présente jamais une supposition comme un fait.
 Réponds en français.
 """,
         message=message,
-        context="\n\n".join(context_parts) or
-                "Aucun document de connaissance n'a été récupéré.",
+        context="\n\n".join(context_parts)
+        or "Aucun extrait spécifique trouvé. Utilise le guide des styles "
+        "et tes connaissances générales.",
     )
 
 
@@ -258,13 +289,9 @@ def answer_bot(message):
         # Message explicite pour les erreurs de configuration courantes.
         if "OPENROUTER_API_KEY" in str(exc):
             return (
-                "Configuration manquante : ajoute OLLAMA_API_KEY dans ton fichier "
-                ".env, puis redémarre l'application."
-            )
-        if "Collection introuvable" in str(exc):
-            return (
-                "La base de connaissances n'est pas encore créée. "
-                "Lance la commande « python rag.py », puis réessaie."
+                "Configuration manquante : ajoute OPENROUTER_API_KEY dans les "
+                "variables d'environnement (Vercel ou fichier .env local), "
+                "puis redémarre l'application."
             )
         return "Désolé, une erreur technique est survenue. Vérifie le terminal."
 
@@ -287,6 +314,21 @@ def chat():
         return jsonify({"reply": "Écris une question pour commencer."}), 400
 
     return jsonify({"reply": answer_bot(message)})
+
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    """Diagnostic endpoint: confirms the app, model and knowledge are available."""
+    stats = knowledge_stats()
+    return jsonify(
+        {
+            "ok": True,
+            "model": OPENROUTER_MODEL,
+            "api_key_configured": bool(os.getenv("OPENROUTER_API_KEY")),
+            "knowledge_chunks": stats["chunks"],
+            "knowledge_sources": stats["sources"],
+        }
+    )
 
 
 if __name__ == "__main__":

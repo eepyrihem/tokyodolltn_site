@@ -149,18 +149,22 @@
       <div><b>DollGuide</b><small><i></i> Conseiller J-Fashion</small></div><button id="close-chat"
         aria-label="Fermer">×</button>
     </div>
-    <div class="chat-messages" id="chat-messages">
-      <div class="message bot">Konnichiwa ! 🎀 Je suis DollGuide. Tu peux me poser toutes tes questions sur la mode
-        japonaise : Lolita, Jirai Kei, Gyaru, Mori Kei et bien plus encore !<small>Maintenant</small></div>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+      <div class="message bot">
+        <div class="message-body">Konnichiwa ! 🎀 Je suis DollGuide. Tu peux me poser toutes tes questions sur la mode
+          japonaise : Lolita, Jirai Kei, Gyaru, Mori Kei et bien plus encore !</div><small>Maintenant</small>
+      </div>
       <div class="quick-prompts"><button>Qu'est-ce que le Jirai Kei ?</button><button>Explique-moi le style
           Gyaru</button><button>Aide-moi à choisir mon style</button></div>
     </div>
     <form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Écris ton message…"
-        autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+        autocomplete="off" maxlength="500" enterkeyhint="send"><button aria-label="Envoyer">➤</button></form>
     <div class="chat-footnote">DollGuide · TokyoDollTN</div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/marked.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='vendor/purify.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
 
 </html>

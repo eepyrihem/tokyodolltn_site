@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.production
+.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+chroma_db/
+.git/
+.vscode/
+.DS_Store
+Thumbs.db
