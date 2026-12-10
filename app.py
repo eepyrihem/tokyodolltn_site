@@ -12,7 +12,9 @@ from flask_cors import CORS
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app, origins=["https://tokyodolltn.vercel.app"])
+CORS(app, origins=[
+    "https://tokyodolltn.vercel.app"
+])
 
 
 _client = None

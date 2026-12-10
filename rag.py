@@ -1,6 +1,5 @@
 
-import chromadb
-from fastembed import TextEmbedding
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -10,14 +9,30 @@ CHROMA_DIR = BASE_DIR / "chroma_db"
 
 collection_name = "tokyodolltn_knowledge"
 
-# Modèle multilingue compatible avec FastEmbed
-EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-embedding_model = TextEmbedding(model_name=EMBEDDING_MODEL_NAME)
-
-# ChromaDB
-chroma = chromadb.PersistentClient(
-    path=str(CHROMA_DIR)
+# Disable local RAG on Vercel
+IS_VERCEL = (
+    os.getenv("VERCEL") == "1"
+    or os.getenv("DISABLE_LOCAL_RAG", "false").lower() == "true"
 )
+
+embedding_model = None
+chroma = None
+
+if not IS_VERCEL:
+    import chromadb
+    from fastembed import TextEmbedding
+
+    EMBEDDING_MODEL_NAME = (
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    )
+
+    embedding_model = TextEmbedding(
+        model_name=EMBEDDING_MODEL_NAME
+    )
+
+    chroma = chromadb.PersistentClient(
+        path=str(CHROMA_DIR)
+    )
 
 
 def split_text(text, chunk_size=700, overlap=100):
@@ -33,6 +48,11 @@ def split_text(text, chunk_size=700, overlap=100):
 
 
 def build_knowledge_base():
+
+    if IS_VERCEL:
+        raise RuntimeError(
+            "La création de la base RAG doit être effectuée localement."
+        )
 
     if not KNOWLEDGE_DIR.exists():
         raise FileNotFoundError("Dossier knowledge introuvable")
@@ -57,13 +77,11 @@ def build_knowledge_base():
             })
             ids.append(f"{file.stem}_{i}")
 
-    # Ce modèle n'utilise pas les préfixes spécifiques à E5.
     embeddings = [
         vector.tolist()
         for vector in embedding_model.embed(documents)
     ]
 
-    # Recréer la collection
     existing = [
         c.name for c in chroma.list_collections()
     ]
@@ -88,6 +106,11 @@ def build_knowledge_base():
 
 
 def retrieve_context(question, top_k=4):
+
+    # Vercel: use the built-in style guide and catalogue
+    # instead of downloading a local embedding model.
+    if IS_VERCEL:
+        return ""
 
     try:
         collection = chroma.get_collection(
