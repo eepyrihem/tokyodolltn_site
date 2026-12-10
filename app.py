@@ -9,14 +9,6 @@ from openai import OpenAI
 from rag import retrieve_context
 from flask_cors import CORS
 
-CORS(app, resources={
-    r"/*": {
-        "origins": [
-            "https://tokyodolltn.vercel.app"
-        ]
-    }
-})
-
 load_dotenv()
 
 app = Flask(__name__)
